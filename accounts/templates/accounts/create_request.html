@@ -1,0 +1,29 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}New Internship Request | Smart Internship System{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 540px; margin: 0 auto;">
+    <h2 style="margin-bottom: 0.35rem;">Submit Internship Request</h2>
+    <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 1.5rem;">
+        Enter the host company and internship role for departmental approval.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">{{ field.label }}</label>
+                <input type="text" name="{{ field.name }}" value="{{ field.value|default:'' }}" required
+                       style="width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.95rem;">
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+            <button type="submit" class="btn">Submit Request</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

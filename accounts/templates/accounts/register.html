@@ -1,0 +1,49 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Student Registration | Smart Internship System{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .form-group input {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.95rem;
+    }
+    .form-group input:focus { outline: none; border-color: #1e3a8a; }
+    .helptext { display: block; font-size: 0.8rem; color: #6b7280; margin-top: 0.25rem; }
+    .errorlist { color: #dc2626; font-size: 0.85rem; list-style: none; margin-top: 0.25rem; }
+</style>
+
+<div class="card" style="max-width: 540px; margin: 0 auto;">
+    <h2 style="margin-bottom: 0.35rem;">Create Student Account</h2>
+    <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 1.5rem;">
+        Register with your university Student ID and Faculty to submit internship requests.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}
+                    <small class="helptext">{{ field.help_text|safe }}</small>
+                {% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn" style="width: 100%; padding: 0.7rem; font-size: 1rem; margin-top: 0.5rem;">
+            Register Account
+        </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 1.25rem; font-size: 0.9rem; color: #6b7280;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #1e3a8a; font-weight: 600;">Log in here</a>
+    </p>
+</div>
+{% endblock %}
