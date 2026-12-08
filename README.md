@@ -1,103 +1,62 @@
-Smart Internship Management System (DT1412 - Lab 05)
+# Smart Internship Management System
 
-A secure web application built with Django 5.x for managing university student internship applications, featuring custom user authentication, Role-Based Access Control (RBAC), and environment secret protection.
+A role-based university internship placement and approval web application built with **Django 5.2** for **DTI412 Special Topic in Application Development (Lab 05)**. The system implements a custom user model, session authentication, Django Group Role-Based Access Control (RBAC), environment secret protection, and end-to-end internship request workflows[cite: 1, 8].
 
-Key Features
+---
 
-Custom User Model (CustomUser): Extends Django's AbstractUser with university-specific fields (student_id and faculty).
+## Features
 
-Session Authentication: Secure login, logout, and @login_required protected dashboard workflows.
+### Core Security & Authentication (Parts 1–7)
+* **Custom User Model (`accounts.CustomUser`):** Subclasses `AbstractUser` prior to initial migrations to store university-specific fields (`student_id` and `faculty`)[cite: 1, 3].
+* **Session Authentication:** Secure login (`/login/`), logout (`/logout/`), and `@login_required` route protection[cite: 1, 4].
+* **Role-Based Access Control (RBAC):** Enforces authorization across three system roles (`Student`, `Lecturer`, and `Admin`) using Django Groups, raising `403 Forbidden` (`PermissionDenied`) for unauthorized access to `/lecturer/`.
+* **Environment Secret Protection:** Isolates `SECRET_KEY` and `DEBUG` in an uncommitted `.env` file loaded via `python-dotenv`[cite: 1, 6].
 
-Role-Based Access Control (RBAC): Enforces group-based authorization (Student, Lecturer, Admin) with 403 Forbidden protection on restricted routes (/lecturer/).
+### Extended Modules (Challenges A–D)
+* **Profile Page (`/profile/`):** Authenticated view displaying the user's full name, username, email, `student_id`, `faculty`, join date, and assigned RBAC role.
+* **Student Registration (`/register/`):** Public registration form (`CustomUserCreationForm`) capturing `student_id` and `faculty` and automatically assigning new accounts to the `Student` group.
+* **Dynamic Dashboard (`/dashboard/`):** Dynamically renders role-specific workspaces:
+  * **Student:** *My Internship Requests* tracker and quick submission link[cite: 8].
+  * **Lecturer:** *Review Queue* with inline **Approve** and **Reject** controls[cite: 8].
+  * **Admin:** *Admin Control Center* displaying user/role metrics, recent registrations, and administrative shortcuts[cite: 8].
+* **Internship Request Workflow (`InternshipRequest`):** Full request lifecycle allowing Students to submit applications (`/requests/new/`), Lecturers to approve or reject submissions (`/dashboard/` and `/lecturer/`), and Admins to manage all records and bulk actions in `/admin/`[cite: 8].
 
-Environment Secret Management: Protects sensitive credentials (SECRET_KEY, DEBUG) using python-dotenv and an excluded .env file.
+---
 
-Tech Stack
+## Tech Stack
 
-Backend: Python 3.10+, Django 5.x
+* **Backend:** Python 3.10+, Django 5.2[cite: 1]
+* **Database:** SQLite (`db.sqlite3`)[cite: 7]
+* **Configuration:** `python-dotenv`[cite: 1]
+* **Frontend:** Django Templates + Custom Responsive CSS
 
-Frontend: HTML5, Bootstrap 5
+---
 
-Database: SQLite3 (Development)
+## Project Structure
 
-Security & Configuration: python-dotenv, Django Auth & Groups
-
-Local Setup & Installation
-
-1. Clone the Repository
-
-git clone https://github.com/chitkokolwin/internship-system.git
-cd internship-system
-
-
-2. Create & Activate Virtual Environment
-
-Windows (PowerShell):
-
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-
-
-macOS / Linux:
-
-python3 -m venv venv
-source venv/bin/activate
-
-
-3. Install Dependencies
-
-python -m pip install -r requirements.txt
-
-
-4. Configure Environment Variables
-
-Create a .env file in the root directory (next to manage.py) and add:
-
-SECRET_KEY=django-insecure-smart-internship-key-2026-secure
-DEBUG=True
-
-
-5. Run Migrations & Create Superuser
-
-python manage.py makemigrations
-python manage.py migrate
-python manage.py createsuperuser
-
-
-6. Initialize RBAC Roles (Groups)
-
-python manage.py shell
-
-
-from django.contrib.auth.models import Group
-
-Group.objects.get_or_create(name="Student")
-Group.objects.get_or_create(name="Lecturer")
-Group.objects.get_or_create(name="Admin")
-exit()
-
-
-7. Start the Development Server
-
-python manage.py runserver
-
-
-Access the application at:
-
-Login: http://127.0.0.1:8000/login/
-
-Dashboard: http://127.0.0.1:8000/dashboard/
-
-Lecturer Portal: http://127.0.0.1:8000/lecturer/
-
-Admin Panel: http://127.0.0.1:8000/admin/
-
-Project Structure
-
+```text
 internship-system/
-├── accounts/               # Authentication, CustomUser model, RBAC views & templates
-├── config/                 # Core Django settings and root URL routing
-├── .gitignore              # Excludes venv/, .env, db.sqlite3, and cache files
-├── manage.py               # Django CLI utility
-├── README.md               # Project documentation
-└── requirements.txt        # Pinned Python dependencies
+├── accounts/
+│   ├── migrations/
+│   ├── templates/accounts/
+│   │   ├── base.html
+│   │   ├── create_request.html
+│   │   ├── dashboard.html
+│   │   ├── lecturer_dashboard.html
+│   │   ├── login.html
+│   │   ├── profile.html
+│   │   └── register.html
+│   ├── admin.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── .env                  # Excluded from Git
+├── .gitignore
+├── manage.py
+├── README.md
+└── requirements.txt
