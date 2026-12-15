@@ -15,7 +15,9 @@ class InternshipRequest(models.Model):
         ('Approved', 'Approved'),
         ('Rejected', 'Rejected'),
     ]
-
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    
     student = models.ForeignKey(
         CustomUser,
         on_delete=models.CASCADE,

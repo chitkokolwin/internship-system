@@ -154,3 +154,20 @@ def update_request_status(request, pk):
 
     next_url = request.POST.get('next') or 'dashboard'
     return redirect(next_url)
+
+# accounts/views.py (append at the bottom)
+from rest_framework import generics
+from .serializers import InternshipRequestSerializer
+
+
+class InternshipRequestListCreateView(generics.ListCreateAPIView):
+    queryset = InternshipRequest.objects.all()
+    serializer_class = InternshipRequestSerializer
+
+    def perform_create(self, serializer):
+        serializer.save(student=self.request.user)
+
+
+class InternshipRequestDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = InternshipRequest.objects.all()
+    serializer_class = InternshipRequestSerializer
